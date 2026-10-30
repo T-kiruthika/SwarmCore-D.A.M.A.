@@ -93,20 +93,20 @@ Tracks active departmental proxy ledgers (`AI_DS`, `Civil`, `Computer_Science`, 
 ### 2. EduNexus Student Web Portal (Awaiting Review -> Executive Approval -> Read-Only Chat)
 Web portal for educational statutory compliance and leave requests, featuring real-time Ghost Sync status polling (`/api/v1/resource/status`) and an isolated Read-Only Support Assistant (`/api/v1/chat`).
 
-![EduNexus Awaiting Review](images\EduNexus Awaiting Review.png)
+![EduNexus Awaiting Review](<images/EduNexus Awaiting Review.png>)
 
-![EduNexus Request Approved](images\EduNexus Request Approved.png)
+![EduNexus Request Approved](<images/EduNexus Request Approved.png>)
 
-![EduNexus Support Assistant Question](images\EduNexus Support Assistant Question.png)
+![EduNexus Support Assistant Question](<images/EduNexus Support Assistant Question.png>)
 
-![EduNexus Support Assistant Answer](images\EduNexus Support Assistant Answer.png)
+![EduNexus Support Assistant Answer](<images/EduNexus Support Assistant Answer.png>)
 
 ### 3. Dual-Bot Telegram HITL Adjudication & Student Inquiry Node
 Separates executive override cards (routed to the Admin Bot with interactive `Approve` / `Decline` inline buttons) from student document demands, 30-day anti-spam detention alerts, and read-only record inquiries.
 
-![Telegram Admin HITL Override Request](images\Telegram Admin HITL Override Request.jpeg)
+![Telegram Admin HITL Override Request](<images/Telegram Admin HITL Override Request.jpeg>)
 
-![Telegram Student Detained Alert and Inquiry](images\Telegram Student Detained Alert and Inquiry.jpeg)
+![Telegram Student Detained Alert and Inquiry](<images/Telegram Student Detained Alert and Inquiry.jpeg>)
 
 ### 4. Physical Multi-Sheet Excel Ledger Verification (`3_October` Micro-Patch & `Semester_Summary` Audit)
 Confirms the surgical `'L'` micro-patch injected into cell `AH2` (`30-Oct` for `2026EDU0136`) with `os.utime` Ghost Write timestamp spoofing, alongside the 100% audited `Semester_Summary` worksheet (`0` `"Pending Audit"` orphans remaining).
