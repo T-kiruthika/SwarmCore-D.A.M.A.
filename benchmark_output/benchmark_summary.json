@@ -1,0 +1,123 @@
+{
+  "fault_taxonomy_n400": {
+    "ARITHMETIC_THRESHOLD": {
+      "n": 100,
+      "detection_rate_pct": 100,
+      "false_positive_pct": 0,
+      "c2_single_shield_repair_pct": 100,
+      "c4_five_agent_repair_pct": 100
+    },
+    "MALFORMED_JSON": {
+      "n": 100,
+      "detection_rate_pct": 100,
+      "false_positive_pct": 0,
+      "c2_single_shield_repair_pct": 0,
+      "c4_five_agent_repair_pct": 100
+    },
+    "SCHEMA_DRIFT": {
+      "n": 100,
+      "detection_rate_pct": 100,
+      "false_positive_pct": 0,
+      "c2_single_shield_repair_pct": 0,
+      "c4_five_agent_repair_pct": 100
+    },
+    "SEMANTIC_WRONG_TARGET": {
+      "n": 100,
+      "detection_rate_pct": 100,
+      "false_positive_pct": 0,
+      "c2_single_shield_repair_pct": 0,
+      "c4_five_agent_repair_pct": 100
+    }
+  },
+  "ablation_comparison": [
+    {
+      "System": "C1: Naive Single-Agent LLM (No Shield)",
+      "Fault_Suite_Integrity_Pct": 25.0,
+      "Fault_Suite_Yield_Pct": 0.0,
+      "Overall_1000Op_Integrity_Pct": 70.0,
+      "Overall_1000Op_Yield_Pct": 60.0,
+      "Avg_Tokens_Pass": 5861
+    },
+    {
+      "System": "C2: Single-Agent + Deterministic Shield Only",
+      "Fault_Suite_Integrity_Pct": 100.0,
+      "Fault_Suite_Yield_Pct": 25.0,
+      "Overall_1000Op_Integrity_Pct": 100.0,
+      "Overall_1000Op_Yield_Pct": 70.0,
+      "Avg_Tokens_Pass": 5861
+    },
+    {
+      "System": "C3: 5-Agent Swarm (No Deterministic Shield)",
+      "Fault_Suite_Integrity_Pct": 25.0,
+      "Fault_Suite_Yield_Pct": 25.0,
+      "Overall_1000Op_Integrity_Pct": 70.0,
+      "Overall_1000Op_Yield_Pct": 70.0,
+      "Avg_Tokens_Pass": 789
+    },
+    {
+      "System": "C4: Proposed 5-Agent Swarm + Shield + Fixer",
+      "Fault_Suite_Integrity_Pct": 100.0,
+      "Fault_Suite_Yield_Pct": 100.0,
+      "Overall_1000Op_Integrity_Pct": 100.0,
+      "Overall_1000Op_Yield_Pct": 100.0,
+      "Avg_Tokens_Pass": 51
+    }
+  ],
+  "live_telemetry": [
+    {
+      "timestamp": 1793211211.9193034,
+      "role": "evaluator",
+      "provider": "Google (gemini-3.5-flash-lite)",
+      "latency_sec": 13.5149,
+      "prompt_tokens": 44,
+      "completion_tokens": 15,
+      "total_tokens": 59,
+      "status": "SUCCESS",
+      "retries": 0
+    },
+    {
+      "timestamp": 1793211224.493174,
+      "role": "evaluator",
+      "provider": "Google (gemini-3.5-flash-lite)",
+      "latency_sec": 12.5735,
+      "prompt_tokens": 44,
+      "completion_tokens": 13,
+      "total_tokens": 57,
+      "status": "SUCCESS",
+      "retries": 0
+    },
+    {
+      "timestamp": 1793211238.2989142,
+      "role": "evaluator",
+      "provider": "Google (gemini-3.5-flash-lite)",
+      "latency_sec": 13.8057,
+      "prompt_tokens": 44,
+      "completion_tokens": 15,
+      "total_tokens": 59,
+      "status": "SUCCESS",
+      "retries": 0
+    },
+    {
+      "timestamp": 1793211250.1863832,
+      "role": "evaluator",
+      "provider": "Google (gemini-3.5-flash-lite)",
+      "latency_sec": 11.8873,
+      "prompt_tokens": 44,
+      "completion_tokens": 15,
+      "total_tokens": 59,
+      "status": "SUCCESS",
+      "retries": 0
+    },
+    {
+      "timestamp": 1793211260.7520142,
+      "role": "evaluator",
+      "provider": "Google (gemini-3.5-flash-lite)",
+      "latency_sec": 10.5654,
+      "prompt_tokens": 44,
+      "completion_tokens": 15,
+      "total_tokens": 59,
+      "status": "SUCCESS",
+      "retries": 0
+    }
+  ]
+}

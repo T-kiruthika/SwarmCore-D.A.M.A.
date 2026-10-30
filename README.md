@@ -1,0 +1,167 @@
+# SwarmCore D.A.M.A.: Agent-Aware Middleware for Autonomous Legacy System Enhancement
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23769688.svg)](https://doi.org/10.5281/zenodo.23769688)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688.svg)](https://fastapi.tiangolo.com/)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+
+**Official Repository for the Research Manuscript:**  
+*"AGENT-AWARE MIDDLEWARE FOR AUTONOMOUS LEGACY SYSTEM ENHANCEMENT: A DOMAIN-AGNOSTIC APPROACH"*  
+**Authors:** Kiruthika T*, Mohana B, Jiji Dharshini G, Kathiravan V, and E. Priya  
+**Affiliation:** Department of Artificial Intelligence and Data Science, Tagore Engineering College (Affiliated to Anna University), Chennai, Tamil Nadu, India  
+**Zenodo Preprint (v2.0 Peer-Review-Revised Edition):** [https://zenodo.org/records/23769688](https://zenodo.org/records/23769688) (`DOI: 10.5281/zenodo.23769688`)
+
+---
+
+## Publication History & Project Timeline
+
+The foundational multi-agent architecture and proxy testbed of **SwarmCore D.A.M.A.** were originally engineered as the authors' Bachelor of Technology (B.Tech) Final Year Project at Tagore Engineering College (Anna University) in **May 2026** (awarded an `'O'` Outstanding grade) and initially submitted for journal peer review at Elsevier (*Engineering Applications of Artificial Intelligence*, Ref: `EAAI-26-15695`). 
+
+Following constructive peer-review feedback regarding empirical fault-injection denominators, formal construct validity, and multi-agent architectural ablation, the framework was expanded into this **October 2026 v2.0 edition** and deposited on Zenodo (`DOI: 10.5281/zenodo.23769688`). Specifically, this v2.0 release incorporates:
+1. **Scaled 1,000-Row Multi-Departmental Enterprise Testbed:** 5 departmental 5-sheet `.xlsx` workbooks (`1,000` structured rows across 25 worksheets) alongside IT Server SLA (`125` rows) and Corporate Finance ledgers.
+2. **Programmatic Fault-Injection Taxonomy ($N = 400$):** Evaluates $n = 100$ trials per fault class (`ARITHMETIC_THRESHOLD`, `MALFORMED_JSON`, `SCHEMA_DRIFT`, and `SEMANTIC_WRONG_TARGET`) in `benchmark_suite.py`.
+3. **Four-Configuration Architectural Ablation Study (`C1`–`C4`):** Empirically proves why pairing a single-agent LLM with a deterministic validator alone (`Configuration C2`) caps fault-suite completion yield at `25.0%` (`70.0%` overall across `1,000` operations), whereas combining the Two-Stage Deterministic Validation Airlock with our 5-agent Shared Blackboard and `FixerAgent` traceback recovery (`Configuration C4`) achieves `100.0%` Data Integrity and `100.0%` Task Completion Yield.
+4. **Zero-Hardcode Policy-RAG Engine:** Dynamically extracts numerical compliance thresholds, database patch literals (`"L"`, `"Maintenance"`), and verbatim HTML Telegram templates (`[TEMPLATE 1]`–`[TEMPLATE 5]`) at runtime from external PDF policy documents (`policies/`).
+
+> **Transparency & AI Declaration Notice:** This repository is maintained by the primary author and system architect (Kiruthika T). During the preparation of this work, the authors used Google Gemini to assist with code generation and manuscript drafting. After using this tool, the authors reviewed, verified, and edited all code and content and take full responsibility for the integrity of the publication. The conceptual architecture, experimental design, domain-agnostic logic, and intellectual novelty are the sole original contributions of the authors.
+
+---
+
+## Architectural Overview & Construct Validity
+
+Enterprise compliance and operational tracking across educational institutions, IT service management, and financial administration still rely heavily on rigid, file-locked tabular registers (Microsoft Excel `.xlsx` multi-sheet workbooks) and local relational databases (`sqlite3`) that lack modern API orchestration. While broader industry modernization is motivated by historical legacy backbones—such as COBOL mainframes, MUMPS clinical globals, and SCADA telemetry historians—direct experimental testing on live mainframes is infeasible and unsafe. Consequently, this repository utilizes structured multi-sheet Excel workbooks and SQLite databases as high-validity operational proxies that preserve four core legacy invariants:
+1. **Schema & Rollup Rigidity:** Intermediate monthly time-series sheets (`1_August`–`4_November`) roll up deterministically into a master summary ledger (`Semester_Summary` / `Quarterly_Summary`).
+2. **Primary-Key Target Isolation:** Strict entity ID binding (`2026EDU0136`, `SRV1001`, `CORP8801`) across transactional SQLite queues and master Excel sheets.
+3. **Single-Writer OS File-Lock Contention:** Models Windows `PermissionError` locks, Excel `~$` lock files, 8-character hexadecimal atomic save buffers, and `.global_mission_lock` serialization.
+4. **Statutory Policy Governance:** Externalized, multi-page unstructured PDF policy manuals (`COE-REG-2026-V10` and `LEAVE-MGMT-2026-V10`) parsed dynamically at runtime.
+
+### Critical Deployment Note: Domain Isolation
+To maintain zero-hallucination data integrity, **each domain must be executed in strict isolation**. When running the sandbox, ensure that the active institutional policy documents in `policies/` match the loaded proxy data nodes in `data/` (e.g., running `EDU` compliance policies against `EDU` database and Excel nodes, or `IT` SLA policies against `IT` network ledgers).
+
+### Core Architectural Novelties
+* **The 5-Agent Shared Blackboard (`core/blackboard_orchestrator.py`):** Distributes cognitive execution across ten discrete passes handled by specialized personas: *Concierge* (intent routing and queue recovery), *Data Engineer* (policy condensation and schema scouting), *Transactional Adjudicator* (temporal airlock and Policy-RAG evaluation), *Sandbox Actuator* (two-stage pre-commit verification), *Fixer* (traceback and schema/context repair), and *Compliance Auditor* (master-sheet auditing and 30-day anti-spam alerting).
+* **Ghost-Mode Vocabulary Funneling (`core/bridge.py`):** Strips raw tabular rows during Pass 2/6 macro-planning, transmitting only column data types and unique categorical literals (`['P', 'A', 'Holiday', 'L']`). Compresses single-sheet prompt context by **99.13%** (from `5,861` tokens to **`51` tokens/pass**) and isolates the master summary sheet during Pass 3/7 compliance auditing (**`789` tokens/pass**, an **86.54%** reduction over a single sheet and **97.31%** over the full `29,287`-token workbook).
+* **Formal Two-Stage Deterministic Validation Airlock (`agents/actor.py`):** Enforces four orthogonal verification gates before any disk write:
+  * $\mathcal{V}_{\text{syntax}}$: Stack-based JSON bracket/brace balancer and Python AST sanitizer (`LegacyBridge.parse_architect_response`).
+  * $\mathcal{V}_{\text{sem}}$ (**Gate 1A — Semantic Target Lock**): Verifies primary-key equality ($\text{norm}(u.\text{target\_entity\_id}) = \text{norm}(e_{\text{expected}})$) to block valid-but-wrong-entity mutations.
+  * $\mathcal{V}_{\text{schema}}$ (**Gate 1B — Schema Drift Lock**): Verifies worksheet column existence across all workbook tabs prior to write execution.
+  * $\mathcal{V}_{\text{math}}$ (**Gate 2 — Builtin-Free Dynamic Math Shield**): Evaluates `pass_condition` inequalities inside `eval(c_math, {"__builtins__": None}, {})` to override arithmetic threshold hallucinations in `0.001s`.
+* **OS Ghost Writes & Atomic Save Guard (`autonomous_monitor.py` & `agents/actor.py`):** Spoofs `(original_atime, original_mtime)` via `os.utime` during Flow 3 micro-patches so background file watchers are never trapped in infinite self-triggering loops, paired with a `2.0s` settle buffer for Windows Excel atomic saves.
+
+---
+
+## Empirical Benchmark & Ablation Results ($N = 400$ Faults / $1,000$ Rows)
+
+To reproduce the exact tables and telemetry from the manuscript (`benchmark_output/benchmark_summary.json`), run:
+
+    python benchmark_suite.py
+
+### Table 1: Programmatic Fault-Injection Taxonomy ($N = 400$, $n = 100$ per category)
+| Fault Taxonomy Category | Trials ($n$) | Shield Detection Rate | False Positive Rate | Single-Agent + Shield Repair (`C2`) | Proposed 5-Agent SwarmCore Repair (`C4`) | Primary Intercept & Recovery Mechanism |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`ARITHMETIC_THRESHOLD`** ($M_i \in [40\%, 74\%]$) | 100 | **100.0%** (`100/100`) | **0.0%** (`0/100`) | **100.0%** (`100/100`) | **100.0%** (`100/100`) | Gate 2 Math Shield (`eval` override in `0.001s`) |
+| **`MALFORMED_JSON`** *(Single Quotes / Commas)* | 100 | **100.0%** (`100/100`) | **0.0%** (`0/100`) | **0.0%** (`0/100` Aborted) | **100.0%** (`100/100`) | `LegacyBridge` Regex/AST Sanitizer + Stack Balancer |
+| **`SCHEMA_DRIFT`** *(Non-Existent Column)* | 100 | **100.0%** (`100/100`) | **0.0%** (`0/100`) | **0.0%** (`0/100` Aborted) | **100.0%** (`100/100`) | Gate 1B Intercept + `FixerAgent` Schema Re-binding |
+| **`SEMANTIC_WRONG_TARGET`** *(Wrong Entity ID)* | 100 | **100.0%** (`100/100`) | **0.0%** (`0/100`) | **0.0%** (`0/100` Aborted) | **100.0%** (`100/100`) | Gate 1A Intercept + `FixerAgent` Context Lock Re-binding |
+| **Total / Aggregate Benchmark ($N = 400$)** | **400** | **100.0%** (`400/400`) | **0.0%** (`0/400`) | **25.0% Fault-Suite Yield** | **100.0% Fault-Suite Yield** | **Decoupled Two-Stage Shield + Pass 10 Fixer Loop** |
+
+### Table 2: Four-Configuration Architectural Ablation Study
+| System Configuration | Active Architectural Components | Fault-Suite Integrity ($N=400$) | Fault-Suite Repair Yield ($N=400$) | Overall 1,000-Op Integrity | Overall 1,000-Op Yield | Measured Prompt Tokens / Pass |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **`C1`: Naive Single-Agent LLM** | Single LLM + Unfunneled Sheet (No Shield, No Fixer) | 25.0% *(300 corruptions)* | 0.0% *(0/400)* | 70.0% | 60.0% | `5,861 tok` *(1 sheet)* / `29,287` *(all 5)* |
+| **`C2`: Single-Agent + Shield Only** | Single LLM + Two-Stage Deterministic Shield (No Fixer) | **100.0%** *(0 corruptions)* | **25.0%** *(300 aborted)* | **100.0%** | **70.0%** *(300 aborted)* | `5,861 tok` |
+| **`C3`: 5-Agent Swarm (Unshielded)** | 5-Agent Blackboard + Ghost Funnel + Bridge Sanitizer (No Shield) | 25.0% *(300 corruptions)* | 25.0% *(100 JSON fixed)* | 70.0% | 70.0% | `789 tok` *(Pass 3 Auditor)* |
+| **`C4`: Proposed SwarmCore D.A.M.A.** | **5-Agent Blackboard + Ghost Funnel + Shield + Fixer** | **100.0%** *(400/400 safe)* | **100.0%** *(400/400 fixed)* | **100.0%** | **100.0%** | **`51 tok`** *(Pass 2)* / **`789 tok`** *(Pass 3)* |
+
+### Table 3: Operational Latency Distributions & Token Economics
+| Operational Metric | v1.0 Baseline | SwarmCore v2.0 (`Google Gemini 3.5 Flash-Lite`) | SwarmCore v2.0 (`Groq LPU gpt-oss-120b/20b`) | Target Enterprise SLO & Verdict |
+| :--- | :---: | :---: | :---: | :--- |
+| **Batch Audit Execution Yield (Flows 1 & 2)** | 60.0% (`3/5` nodes) | **100.0% (`5/5` departmental workbooks)** | **100.0% (`5/5` departmental workbooks)** | **SLO: 100% completion** (**MET**) |
+| **Single-Pass LLM API Latency ($p50 / p95 / p99$)** | ~28.0s mean | **`p50 = 12.57s`** (`p95 = 13.75s`, `p99 = 13.79s`) | **`p50 = 1.53s`** (`p95 = 2.16s`, `p99 = 2.28s`) | **SLO: <= 15.0s per pass** (**MET**) |
+| **Flow 3 End-to-End Latency (2-Pass Queue Bypass)** | 87.92s (~90.0s) | **`p50 = 25.59s`** (`p95 = 27.95s`) | **`p50 = 3.51s`** (`p95 = 4.77s`) | **SLO: <= 30.0s interactive** (**MET**) |
+| **Flow 3 End-to-End Latency (3-Pass Unstructured)** | 87.92s (~90.0s) | **`p50 = 38.17s`** (`Mean = 37.86s`, `p95 = 41.69s`) | **`p50 = 5.04s`** (`Mean = 5.13s`, `p95 = 6.94s`) | **SLO: <= 30.0s** (**MET** on Groq LPU) |
+
+---
+
+## Omnichannel Control Centers & Live Verification Trace
+
+### 1. Centralized Administrative Hub & Explainable AI (XAI) Cognitive Stream
+Tracks active departmental proxy ledgers (`AI_DS`, `Civil`, `Computer_Science`, `ECE`, `Mechanical`), the Human-in-the-Loop (HITL) intervention queue (`2026EDU0136`, `30-OCT`, `AWAITING OVERRIDE`), and the real-time `ORCHESTRATOR_EMISSION` stream detailing cached `shrunk_policy` rules and violation telemetry.
+
+![SwarmCore Admin Research Terminal](images/Screenshot%202026-10-27%20120314.jpg)
+
+### 2. EduNexus Student Web Portal (Awaiting Review -> Executive Approval -> Read-Only Chat)
+Web portal for educational statutory compliance and leave requests, featuring real-time Ghost Sync status polling (`/api/v1/resource/status`) and an isolated Read-Only Support Assistant (`/api/v1/chat`).
+
+![EduNexus Awaiting Review](images/Screenshot%202026-10-27%20120345.jpg)
+
+![EduNexus Request Approved](images/Screenshot%202026-10-27%20120407.jpg)
+
+![EduNexus Support Assistant Question](images/Screenshot%202026-10-27%20120544.jpg)
+
+![EduNexus Support Assistant Answer](images/Screenshot%202026-10-27%20120550.jpg)
+
+### 3. Dual-Bot Telegram HITL Adjudication & Student Inquiry Node
+Separates executive override cards (routed to the Admin Bot with interactive `Approve` / `Decline` inline buttons) from student document demands, 30-day anti-spam detention alerts, and read-only record inquiries.
+
+![Telegram Admin HITL Override Request](images/Screenshot_20261027_120558.jpg)
+
+![Telegram Student Detained Alert and Inquiry](images/Screenshot_20261027_120701.jpg)
+
+### 4. Physical Multi-Sheet Excel Ledger Verification (`3_October` Micro-Patch & `Semester_Summary` Audit)
+Confirms the surgical `'L'` micro-patch injected into cell `AH2` (`30-Oct` for `2026EDU0136`) with `os.utime` Ghost Write timestamp spoofing, alongside the 100% audited `Semester_Summary` worksheet (`0` `"Pending Audit"` orphans remaining).
+
+![Excel 3_October Micro-Patch Verification](images/Screenshot%202026-10-27%20120928.png)
+
+![Excel Semester_Summary Audited Verification](images/Screenshot%202026-10-27%20120935.png)
+
+---
+
+## Flow-Driven Execution Lifecycle
+
+1. **Flow 1 — System Boot (Initialization Audit):** Triggered upon startup. The *Data Engineer* compresses raw PDF policies into cached mathematical rules (`system_cache/`), scans all enterprise workbooks, updates `Semester_Summary` / `Quarterly_Summary` standings, applies a 30-day Anti-Spam lock (`alert_spam_cache.json`), and dispatches HTML stakeholder alerts.
+2. **Flow 2 — Manual Update (Reactive Self-Healing):** If a human modifies a raw cell in an `.xlsx` ledger, `PredictiveHeartbeat` detects the `mtime` shift after a `2.0s` atomic-save settle buffer, awakens the Blackboard orchestrator, recalculates all derived cross-sheet totals, and re-audits compliance automatically.
+3. **Flow 3 — User Request & HITL (Transactional Pipeline):** Omnichannel ingestion from Web Portals or Telegram bots. Enforces temporal rules, document verification (`RULE 2`), and mathematical threshold locks (`< 75.0%` red-line escalation) before applying surgical micro-patches with `os.utime` Ghost Write spoofing.
+
+---
+
+## Sandbox Installation & Setup
+
+**1. Clone & Configure**
+
+    git clone https://github.com/T-kiruthika/SwarmCore-D.A.M.A..git
+    cd SwarmCore-D.A.M.A.
+    pip install -r requirements.txt
+
+Populate `.env.example` with your Cloud API keys and Telegram Bot tokens, then save it as `.env`.
+
+**2. Generate Proxy Ledgers**
+
+    python edu_enterprise_seeder.py
+    python it_enterprise_seeder.py
+
+**3. Boot the Full Ecosystem**
+
+    python run_all.py
+
+**4. Run the $N = 400$ Benchmark & Ablation Suite**
+
+    python benchmark_suite.py
+
+**5. Interactive CLI Tester**
+
+    python main.py
+
+---
+
+## Citation (BibTeX)
+
+    @article{kiruthika2026swarmcore,
+      title     = {Agent-Aware Middleware for Autonomous Legacy System Enhancement: A Domain-Agnostic Approach},
+      author    = {Thanikachalam, Kiruthika and B, Mohana and G, Jiji Dharshini and V, Kathiravan and E, Priya},
+      year      = {2026},
+      month     = oct,
+      publisher = {Zenodo},
+      doi       = {10.5281/zenodo.23769688},
+      url       = {https://doi.org/10.5281/zenodo.23769688}
+    }
