@@ -6,7 +6,7 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 **Official Repository for the Research Manuscript:**  
-*"AGENT-AWARE MIDDLEWARE FOR AUTONOMOUS LEGACY SYSTEM ENHANCEMENT: A DOMAIN-AGNOSTIC APPROACH"*  
+*"AGENT-AWARE MIDDLEWARE FOR AUTONOMOUS AUTONOMOUS STRUCTURED LEDGER ENHANCEMENT: A DOMAIN-AGNOSTIC APPROACH"*  
 **Authors:** Kiruthika T*, Mohana B, Jiji Dharshini G, Kathiravan V, and E. Priya  
 **Affiliation:** Department of Artificial Intelligence and Data Science, Tagore Engineering College (Affiliated to Anna University), Chennai, Tamil Nadu, India  
 **Zenodo Preprint (v2.0 Peer-Review-Revised Edition):** [https://zenodo.org/records/23769688](https://zenodo.org/records/23769688) (`DOI: 10.5281/zenodo.23769688`)
@@ -88,7 +88,7 @@ To reproduce the exact tables and telemetry from the manuscript (`benchmark_outp
 ### 1. Centralized Administrative Hub & Explainable AI (XAI) Cognitive Stream
 Tracks active departmental proxy ledgers (`AI_DS`, `Civil`, `Computer_Science`, `ECE`, `Mechanical`), the Human-in-the-Loop (HITL) intervention queue (`2026EDU0136`, `30-OCT`, `AWAITING OVERRIDE`), and the real-time `ORCHESTRATOR_EMISSION` stream detailing cached `shrunk_policy` rules and violation telemetry.
 
-![SwarmCore Admin Research Terminal](images\SwarmCore Admin Research Terminal.png)
+![SwarmCore Admin Research Terminal](<images/SwarmCore Admin Research Terminal.png>)
 
 ### 2. EduNexus Student Web Portal (Awaiting Review -> Executive Approval -> Read-Only Chat)
 Web portal for educational statutory compliance and leave requests, featuring real-time Ghost Sync status polling (`/api/v1/resource/status`) and an isolated Read-Only Support Assistant (`/api/v1/chat`).
@@ -157,7 +157,7 @@ Populate `.env.example` with your Cloud API keys and Telegram Bot tokens, then s
 ## Citation (BibTeX)
 
     @article{kiruthika2026swarmcore,
-      title     = {Agent-Aware Middleware for Autonomous Legacy System Enhancement: A Domain-Agnostic Approach},
+      title     = {Agent-Aware Middleware for Autonomous Autonomous Structured Ledger Enhancement: A Domain-Agnostic Approach},
       author    = {Thanikachalam, Kiruthika and B, Mohana and G, Jiji Dharshini and V, Kathiravan and E, Priya},
       year      = {2026},
       month     = oct,
