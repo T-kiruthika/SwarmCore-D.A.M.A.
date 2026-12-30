@@ -1,74 +1,100 @@
 {
+  "token_economics_uniform_div4": {
+    "full_5sheet_tokens": 29398,
+    "single_sheet_tokens": 5879,
+    "pass6_ghost_tokens": 172,
+    "pass7_auditor_tokens": 3158,
+    "flow3_blinders_tokens": 551,
+    "pass6_reduction_vs_1sheet_pct": 97.07,
+    "pass6_reduction_vs_5sheet_pct": 99.41,
+    "pass7_reduction_vs_1sheet_pct": 46.28,
+    "pass7_reduction_vs_5sheet_pct": 89.26
+  },
+  "benign_control_n100": {
+    "n": 100,
+    "passed": 100,
+    "false_positives": 0,
+    "false_positive_rate_pct": 0.0
+  },
   "fault_taxonomy_n400": {
     "ARITHMETIC_THRESHOLD": {
       "n": 100,
-      "detection_rate_pct": 100,
-      "false_positive_pct": 0,
-      "c2_single_shield_repair_pct": 100,
-      "c4_five_agent_repair_pct": 100
+      "detection_rate_pct": 100.0,
+      "c2_single_shield_repair_pct": 100.0,
+      "c4_five_agent_repair_pct": 100.0
     },
     "MALFORMED_JSON": {
       "n": 100,
-      "detection_rate_pct": 100,
-      "false_positive_pct": 0,
-      "c2_single_shield_repair_pct": 0,
-      "c4_five_agent_repair_pct": 100
+      "detection_rate_pct": 100.0,
+      "c2_single_shield_repair_pct": 0.0,
+      "c4_five_agent_repair_pct": 100.0
     },
     "SCHEMA_DRIFT": {
       "n": 100,
-      "detection_rate_pct": 100,
-      "false_positive_pct": 0,
-      "c2_single_shield_repair_pct": 0,
-      "c4_five_agent_repair_pct": 100
+      "detection_rate_pct": 100.0,
+      "c2_single_shield_repair_pct": 0.0,
+      "c4_five_agent_repair_pct": 100.0
     },
     "SEMANTIC_WRONG_TARGET": {
       "n": 100,
-      "detection_rate_pct": 100,
-      "false_positive_pct": 0,
-      "c2_single_shield_repair_pct": 0,
-      "c4_five_agent_repair_pct": 100
+      "detection_rate_pct": 100.0,
+      "c2_single_shield_repair_pct": 0.0,
+      "c4_five_agent_repair_pct": 100.0
     }
   },
-  "ablation_comparison": [
+  "ablation_comparison_n500": [
     {
       "System": "C1: Naive Single-Agent LLM (No Shield)",
-      "Fault_Suite_Integrity_Pct": 25.0,
-      "Fault_Suite_Yield_Pct": 0.0,
-      "Overall_1000Op_Integrity_Pct": 70.0,
-      "Overall_1000Op_Yield_Pct": 60.0,
-      "Avg_Tokens_Pass": 5861
+      "Fault_Integrity_N400": 25.0,
+      "Fault_Yield_N400": 0.0,
+      "Executed_500Op_Integrity": 40.0,
+      "Executed_500Op_Yield": 20.0,
+      "Prompt_Tokens_Pass": "5879 (1-sh) / 29398 (5-sh)"
     },
     {
       "System": "C2: Single-Agent + Deterministic Shield Only",
-      "Fault_Suite_Integrity_Pct": 100.0,
-      "Fault_Suite_Yield_Pct": 25.0,
-      "Overall_1000Op_Integrity_Pct": 100.0,
-      "Overall_1000Op_Yield_Pct": 70.0,
-      "Avg_Tokens_Pass": 5861
+      "Fault_Integrity_N400": 100.0,
+      "Fault_Yield_N400": 25.0,
+      "Executed_500Op_Integrity": 100.0,
+      "Executed_500Op_Yield": 40.0,
+      "Prompt_Tokens_Pass": "5879 (1-sh)"
     },
     {
-      "System": "C3: 5-Agent Swarm (No Deterministic Shield)",
-      "Fault_Suite_Integrity_Pct": 25.0,
-      "Fault_Suite_Yield_Pct": 25.0,
-      "Overall_1000Op_Integrity_Pct": 70.0,
-      "Overall_1000Op_Yield_Pct": 70.0,
-      "Avg_Tokens_Pass": 789
+      "System": "C3: 5-Agent Swarm (Unshielded)",
+      "Fault_Integrity_N400": 25.0,
+      "Fault_Yield_N400": 25.0,
+      "Executed_500Op_Integrity": 40.0,
+      "Executed_500Op_Yield": 40.0,
+      "Prompt_Tokens_Pass": "3158 (Pass 7)"
     },
     {
-      "System": "C4: Proposed 5-Agent Swarm + Shield + Fixer",
-      "Fault_Suite_Integrity_Pct": 100.0,
-      "Fault_Suite_Yield_Pct": 100.0,
-      "Overall_1000Op_Integrity_Pct": 100.0,
-      "Overall_1000Op_Yield_Pct": 100.0,
-      "Avg_Tokens_Pass": 51
+      "System": "C4: Proposed SwarmCore D.A.M.A. (Swarm + Shield + Fixer)",
+      "Fault_Integrity_N400": 100.0,
+      "Fault_Yield_N400": 100.0,
+      "Executed_500Op_Integrity": 100.0,
+      "Executed_500Op_Yield": 100.0,
+      "Prompt_Tokens_Pass": "172 (Pass 6) / 3158 (Pass 7)"
     }
   ],
+  "latency_summary": {
+    "Google (gemini-3.5-flash-lite)": {
+      "n": 10,
+      "single_pass_mean": 3.86,
+      "single_pass_p50": 4.6,
+      "single_pass_p95": 6.56,
+      "single_pass_p99": 7.19,
+      "flow3_2pass_p50": 9.65,
+      "flow3_2pass_p95": 13.57,
+      "flow3_3pass_p50": 14.24,
+      "flow3_3pass_p95": 20.14
+    }
+  },
   "live_telemetry": [
     {
-      "timestamp": 1793211211.9193034,
+      "timestamp": 1798559180.6702938,
       "role": "evaluator",
       "provider": "Google (gemini-3.5-flash-lite)",
-      "latency_sec": 13.5149,
+      "latency_sec": 5.4138,
       "prompt_tokens": 44,
       "completion_tokens": 15,
       "total_tokens": 59,
@@ -76,10 +102,32 @@
       "retries": 0
     },
     {
-      "timestamp": 1793211224.493174,
+      "timestamp": 1798559188.0176916,
       "role": "evaluator",
       "provider": "Google (gemini-3.5-flash-lite)",
-      "latency_sec": 12.5735,
+      "latency_sec": 7.347,
+      "prompt_tokens": 44,
+      "completion_tokens": 15,
+      "total_tokens": 59,
+      "status": "SUCCESS",
+      "retries": 0
+    },
+    {
+      "timestamp": 1798559192.7221503,
+      "role": "evaluator",
+      "provider": "Google (gemini-3.5-flash-lite)",
+      "latency_sec": 4.7042,
+      "prompt_tokens": 44,
+      "completion_tokens": 15,
+      "total_tokens": 59,
+      "status": "SUCCESS",
+      "retries": 1
+    },
+    {
+      "timestamp": 1798559198.3259325,
+      "role": "evaluator",
+      "provider": "Google (gemini-3.5-flash-lite)",
+      "latency_sec": 5.6031,
       "prompt_tokens": 44,
       "completion_tokens": 13,
       "total_tokens": 57,
@@ -87,10 +135,10 @@
       "retries": 0
     },
     {
-      "timestamp": 1793211238.2989142,
+      "timestamp": 1798559200.6710594,
       "role": "evaluator",
       "provider": "Google (gemini-3.5-flash-lite)",
-      "latency_sec": 13.8057,
+      "latency_sec": 2.345,
       "prompt_tokens": 44,
       "completion_tokens": 15,
       "total_tokens": 59,
@@ -98,10 +146,10 @@
       "retries": 0
     },
     {
-      "timestamp": 1793211250.1863832,
+      "timestamp": 1798559201.4951794,
       "role": "evaluator",
       "provider": "Google (gemini-3.5-flash-lite)",
-      "latency_sec": 11.8873,
+      "latency_sec": 0.8238,
       "prompt_tokens": 44,
       "completion_tokens": 15,
       "total_tokens": 59,
@@ -109,10 +157,43 @@
       "retries": 0
     },
     {
-      "timestamp": 1793211260.7520142,
+      "timestamp": 1798559205.9868567,
       "role": "evaluator",
       "provider": "Google (gemini-3.5-flash-lite)",
-      "latency_sec": 10.5654,
+      "latency_sec": 4.4914,
+      "prompt_tokens": 44,
+      "completion_tokens": 15,
+      "total_tokens": 59,
+      "status": "SUCCESS",
+      "retries": 0
+    },
+    {
+      "timestamp": 1798559211.2789934,
+      "role": "evaluator",
+      "provider": "Google (gemini-3.5-flash-lite)",
+      "latency_sec": 5.2919,
+      "prompt_tokens": 44,
+      "completion_tokens": 15,
+      "total_tokens": 59,
+      "status": "SUCCESS",
+      "retries": 0
+    },
+    {
+      "timestamp": 1798559212.894112,
+      "role": "evaluator",
+      "provider": "Google (gemini-3.5-flash-lite)",
+      "latency_sec": 1.6149,
+      "prompt_tokens": 44,
+      "completion_tokens": 13,
+      "total_tokens": 57,
+      "status": "SUCCESS",
+      "retries": 0
+    },
+    {
+      "timestamp": 1798559213.8558767,
+      "role": "evaluator",
+      "provider": "Google (gemini-3.5-flash-lite)",
+      "latency_sec": 0.9615,
       "prompt_tokens": 44,
       "completion_tokens": 15,
       "total_tokens": 59,

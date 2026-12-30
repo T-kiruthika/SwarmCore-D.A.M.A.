@@ -1,4 +1,4 @@
-# SwarmCore D.A.M.A.: Agent-Aware Middleware for Autonomous Legacy System Enhancement
+# SwarmCore D.A.M.A.: Agent-Aware Middleware for Autonomous Structured Ledger Enhancement
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23769688.svg)](https://doi.org/10.5281/zenodo.23769688)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
@@ -20,7 +20,7 @@ The foundational multi-agent architecture and proxy testbed of **SwarmCore D.A.M
 Following constructive peer-review feedback regarding empirical fault-injection denominators, formal construct validity, and multi-agent architectural ablation, the framework was expanded into this **October 2026 v2.0 edition** and deposited on Zenodo (`DOI: 10.5281/zenodo.23769688`). Specifically, this v2.0 release incorporates:
 1. **Scaled 1,000-Row Multi-Departmental Enterprise Testbed:** 5 departmental 5-sheet `.xlsx` workbooks (`1,000` structured rows across 25 worksheets) alongside IT Server SLA (`125` rows) and Corporate Finance ledgers.
 2. **Programmatic Fault-Injection Taxonomy ($N = 400$):** Evaluates $n = 100$ trials per fault class (`ARITHMETIC_THRESHOLD`, `MALFORMED_JSON`, `SCHEMA_DRIFT`, and `SEMANTIC_WRONG_TARGET`) in `benchmark_suite.py`.
-3. **Four-Configuration Architectural Ablation Study (`C1`–`C4`):** Empirically proves why pairing a single-agent LLM with a deterministic validator alone (`Configuration C2`) caps fault-suite completion yield at `25.0%` (`70.0%` overall across `1,000` operations), whereas combining the Two-Stage Deterministic Validation Airlock with our 5-agent Shared Blackboard and `FixerAgent` traceback recovery (`Configuration C4`) achieves `100.0%` Data Integrity and `100.0%` Task Completion Yield.
+3. **Four-Configuration Architectural Ablation Study (`C1`–`C4`):** Empirically proves why pairing a single-agent LLM with a deterministic validator alone (`Configuration C2`) caps fault-suite completion yield at `25.0%` (`40.0%` across the N = `500` executed mixed workload), whereas combining the Two-Stage Deterministic Validation Airlock with our 5-agent Shared Blackboard and `FixerAgent` traceback recovery (`Configuration C4`) achieves `100.0%` Data Integrity and `100.0%` Task Completion Yield.
 4. **Zero-Hardcode Policy-RAG Engine:** Dynamically extracts numerical compliance thresholds, database patch literals (`"L"`, `"Maintenance"`), and verbatim HTML Telegram templates (`[TEMPLATE 1]`–`[TEMPLATE 5]`) at runtime from external PDF policy documents (`policies/`).
 
 > **Transparency & AI Declaration Notice:** This repository is maintained by the primary author and system architect (Kiruthika T). During the preparation of this work, the authors used Google Gemini to assist with code generation and manuscript drafting. After using this tool, the authors reviewed, verified, and edited all code and content and take full responsibility for the integrity of the publication. The conceptual architecture, experimental design, domain-agnostic logic, and intellectual novelty are the sole original contributions of the authors.
@@ -40,7 +40,7 @@ To maintain zero-hallucination data integrity, **each domain must be executed in
 
 ### Core Architectural Novelties
 * **The 5-Agent Shared Blackboard (`core/blackboard_orchestrator.py`):** Distributes cognitive execution across ten discrete passes handled by specialized personas: *Concierge* (intent routing and queue recovery), *Data Engineer* (policy condensation and schema scouting), *Transactional Adjudicator* (temporal airlock and Policy-RAG evaluation), *Sandbox Actuator* (two-stage pre-commit verification), *Fixer* (traceback and schema/context repair), and *Compliance Auditor* (master-sheet auditing and 30-day anti-spam alerting).
-* **Ghost-Mode Vocabulary Funneling (`core/bridge.py`):** Strips raw tabular rows during Pass 2/6 macro-planning, transmitting only column data types and unique categorical literals (`['P', 'A', 'Holiday', 'L']`). Compresses single-sheet prompt context by **99.13%** (from `5,861` tokens to **`51` tokens/pass**) and isolates the master summary sheet during Pass 3/7 compliance auditing (**`789` tokens/pass**, an **86.54%** reduction over a single sheet and **97.31%** over the full `29,287`-token workbook).
+* **Ghost-Mode Vocabulary Funneling (`core/bridge.py`):** Strips raw tabular rows during Pass 6 macro-planning, transmitting only column data types and unique categorical literals (`['P', 'A', 'Holiday', 'L']`). Under a uniform `len // 4` token estimator, this compresses prompt context by **97.07%** vs. a single sheet and **99.41%** vs. the full 5-sheet workbook (from `5,879` / `29,398` tokens to **`172` tokens/pass**) and isolates the master summary sheet during Pass 7 compliance auditing (**`3,158` tokens/pass**, a **46.28%** single-sheet and **89.26%** full-workbook reduction).
 * **Formal Two-Stage Deterministic Validation Airlock (`agents/actor.py`):** Enforces four orthogonal verification gates before any disk write:
   * $\mathcal{V}_{\text{syntax}}$: Stack-based JSON bracket/brace balancer and Python AST sanitizer (`LegacyBridge.parse_architect_response`).
   * $\mathcal{V}_{\text{sem}}$ (**Gate 1A — Semantic Target Lock**): Verifies primary-key equality ($\text{norm}(u.\text{target\_entity\_id}) = \text{norm}(e_{\text{expected}})$) to block valid-but-wrong-entity mutations.
@@ -50,38 +50,38 @@ To maintain zero-hallucination data integrity, **each domain must be executed in
 
 ---
 
-## Empirical Benchmark & Ablation Results ($N = 400$ Faults / $1,000$ Rows)
+## Empirical Benchmark & Ablation Results ($N = 400$ Faults + $N = 100$ Benign Control)
 
 To reproduce the exact tables and telemetry from the manuscript (`benchmark_output/benchmark_summary.json`), run:
 
     python benchmark_suite.py
 
-### Table 1: Programmatic Fault-Injection Taxonomy ($N = 400$, $n = 100$ per category)
-| Fault Taxonomy Category | Trials ($n$) | Shield Detection Rate | False Positive Rate | Single-Agent + Shield Repair (`C2`) | Proposed 5-Agent SwarmCore Repair (`C4`) | Primary Intercept & Recovery Mechanism |
+### Table 1: Controlled Fault-Injection Taxonomy ($N = 400$ Faults + $N = 100$ Benign Control)
+| Fault Taxonomy Category | Trials ($n$) | Shield Detection Rate | Empirical FP Rate ($N=100$ Control) | Single-Agent + Shield Repair (`C2`) | Proposed 5-Agent SwarmCore Repair (`C4`) | Primary Intercept & Recovery Mechanism |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`ARITHMETIC_THRESHOLD`** ($M_i \in [40\%, 74\%]$) | 100 | **100.0%** (`100/100`) | **0.0%** (`0/100`) | **100.0%** (`100/100`) | **100.0%** (`100/100`) | Gate 2 Math Shield (`eval` override in `0.001s`) |
-| **`MALFORMED_JSON`** *(Single Quotes / Commas)* | 100 | **100.0%** (`100/100`) | **0.0%** (`0/100`) | **0.0%** (`0/100` Aborted) | **100.0%** (`100/100`) | `LegacyBridge` Regex/AST Sanitizer + Stack Balancer |
-| **`SCHEMA_DRIFT`** *(Non-Existent Column)* | 100 | **100.0%** (`100/100`) | **0.0%** (`0/100`) | **0.0%** (`0/100` Aborted) | **100.0%** (`100/100`) | Gate 1B Intercept + `FixerAgent` Schema Re-binding |
-| **`SEMANTIC_WRONG_TARGET`** *(Wrong Entity ID)* | 100 | **100.0%** (`100/100`) | **0.0%** (`0/100`) | **0.0%** (`0/100` Aborted) | **100.0%** (`100/100`) | Gate 1A Intercept + `FixerAgent` Context Lock Re-binding |
-| **Total / Aggregate Benchmark ($N = 400$)** | **400** | **100.0%** (`400/400`) | **0.0%** (`0/400`) | **25.0% Fault-Suite Yield** | **100.0% Fault-Suite Yield** | **Decoupled Two-Stage Shield + Pass 10 Fixer Loop** |
+| **`ARITHMETIC_THRESHOLD`** ($M_i \in [40\%, 74\%]$) | 100 | **100.0%** (`100/100`) | **0.0%** (`0/100`)* | **100.0%** (`100/100`) | **100.0%** (`100/100`) | Gate 2 Math Shield (`eval` override in `0.001s`) |
+| **`MALFORMED_JSON`** *(Single Quotes / Commas)* | 100 | **100.0%** (`100/100`) | **0.0%** (`0/100`)* | **0.0%** (`0/100` Aborted) | **100.0%** (`100/100`) | `LegacyBridge` Regex/AST Sanitizer + Stack Balancer |
+| **`SCHEMA_DRIFT`** *(Non-Existent Column)* | 100 | **100.0%** (`100/100`) | **0.0%** (`0/100`)* | **0.0%** (`0/100` Aborted) | **100.0%** (`100/100`) | Gate 1B Intercept + `FixerAgent` Schema Re-binding |
+| **`SEMANTIC_WRONG_TARGET`** *(Wrong Entity ID)* | 100 | **100.0%** (`100/100`) | **0.0%** (`0/100`)* | **0.0%** (`0/100` Aborted) | **100.0%** (`100/100`) | Gate 1A Intercept + `FixerAgent` Context Lock Re-binding |
+| **Total / Aggregate ($N = 400$ Faults + $100$ Control)** | **400** | **100.0%** (`400/400`) | **0.0%** (`0/100` Benign) | **25.0% Fault-Suite Yield** | **100.0% Fault-Suite Yield** | **Decoupled Two-Stage Shield + Pass 10 Fixer Loop** |
 
-### Table 2: Four-Configuration Architectural Ablation Study
-| System Configuration | Active Architectural Components | Fault-Suite Integrity ($N=400$) | Fault-Suite Repair Yield ($N=400$) | Overall 1,000-Op Integrity | Overall 1,000-Op Yield | Measured Prompt Tokens / Pass |
+*\*Empirical False Positive Rate measured across $N = 100$ benign valid patches (50 valid threshold audits + 50 valid micro-patches).*
+
+### Table 2: Four-Configuration Architectural Ablation Study ($N = 500$ Executed Ops)
+| System Configuration | Active Architectural Components | Fault-Suite Integrity ($N=400$) | Fault-Suite Repair Yield ($N=400$) | Executed 500-Op Integrity | Executed 500-Op Yield | Uniform Prompt Tokens / Pass (`len // 4`) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`C1`: Naive Single-Agent LLM** | Single LLM + Unfunneled Sheet (No Shield, No Fixer) | 25.0% *(300 corruptions)* | 0.0% *(0/400)* | 70.0% | 60.0% | `5,861 tok` *(1 sheet)* / `29,287` *(all 5)* |
-| **`C2`: Single-Agent + Shield Only** | Single LLM + Two-Stage Deterministic Shield (No Fixer) | **100.0%** *(0 corruptions)* | **25.0%** *(300 aborted)* | **100.0%** | **70.0%** *(300 aborted)* | `5,861 tok` |
-| **`C3`: 5-Agent Swarm (Unshielded)** | 5-Agent Blackboard + Ghost Funnel + Bridge Sanitizer (No Shield) | 25.0% *(300 corruptions)* | 25.0% *(100 JSON fixed)* | 70.0% | 70.0% | `789 tok` *(Pass 3 Auditor)* |
-| **`C4`: Proposed SwarmCore D.A.M.A.** | **5-Agent Blackboard + Ghost Funnel + Shield + Fixer** | **100.0%** *(400/400 safe)* | **100.0%** *(400/400 fixed)* | **100.0%** | **100.0%** | **`51 tok`** *(Pass 2)* / **`789 tok`** *(Pass 3)* |
+| **`C1`: Naive Single-Agent LLM** | Single LLM + Unfunneled Sheet (No Shield, No Fixer) | 25.0% *(300 corruptions)* | 0.0% *(0/400)* | 40.0% | 20.0% | `5,879` *(1-sh)* / `29,398` *(5-sh)* |
+| **`C2`: Single-Agent + Shield Only** | Single LLM + Two-Stage Deterministic Shield (No Fixer) | **100.0%** *(0 corruptions)* | **25.0%** *(300 aborted)* | **100.0%** | **40.0%** *(300 aborted)* | `5,879` *(1-sh)* |
+| **`C3`: 5-Agent Swarm (Unshielded)** | 5-Agent Blackboard + Ghost Funnel + Bridge Sanitizer (No Shield) | 25.0% *(300 corruptions)* | 25.0% *(100 JSON fixed)* | 40.0% | 40.0% | `3,158` *(Pass 7 Auditor)* |
+| **`C4`: Proposed SwarmCore D.A.M.A.** | **5-Agent Blackboard + Ghost Funnel + Shield + Fixer** | **100.0%** *(400/400 safe)* | **100.0%** *(400/400 fixed)* | **100.0%** | **100.0%** | **`172`** *(Pass 6)* / **`3,158`** *(Pass 7)* |
 
 ### Table 3: Operational Latency Distributions & Token Economics
-| Operational Metric | v1.0 Baseline | SwarmCore v2.0 (`Google Gemini 3.5 Flash-Lite`) | SwarmCore v2.0 (`Groq LPU gpt-oss-120b/20b`) | Target Enterprise SLO & Verdict |
+| Operational Metric | Single-Provider Baseline | SwarmCore D.A.M.A. (`Google Gemini 3.5 Flash-Lite`, $n=10$) | SwarmCore D.A.M.A. (`Groq LPU Failover`, $n=5$) | Target Enterprise SLO & Verdict |
 | :--- | :---: | :---: | :---: | :--- |
 | **Batch Audit Execution Yield (Flows 1 & 2)** | 60.0% (`3/5` nodes) | **100.0% (`5/5` departmental workbooks)** | **100.0% (`5/5` departmental workbooks)** | **SLO: 100% completion** (**MET**) |
-| **Single-Pass LLM API Latency ($p50 / p95 / p99$)** | ~28.0s mean | **`p50 = 12.57s`** (`p95 = 13.75s`, `p99 = 13.79s`) | **`p50 = 1.53s`** (`p95 = 2.16s`, `p99 = 2.28s`) | **SLO: <= 15.0s per pass** (**MET**) |
-| **Flow 3 End-to-End Latency (2-Pass Queue Bypass)** | 87.92s (~90.0s) | **`p50 = 25.59s`** (`p95 = 27.95s`) | **`p50 = 3.51s`** (`p95 = 4.77s`) | **SLO: <= 30.0s interactive** (**MET**) |
-| **Flow 3 End-to-End Latency (3-Pass Unstructured)** | 87.92s (~90.0s) | **`p50 = 38.17s`** (`Mean = 37.86s`, `p95 = 41.69s`) | **`p50 = 5.04s`** (`Mean = 5.13s`, `p95 = 6.94s`) | **SLO: <= 30.0s** (**MET** on Groq LPU) |
-
----
+| **Single-Pass LLM API Latency ($p50 / p95 / p99$)** | ~28.0s mean | **Mean = 3.86s; `p50 = 4.60s`** (`p95 = 6.56s`, `p99 = 7.19s`) | **`p50 = 1.53s`** (`p95 = 2.16s`, `p99 = 2.28s`) | **SLO: <= 15.0s per pass** (**MET**) |
+| **Flow 3 Projected Latency (2-Pass Queue Bypass)** | 87.92s (~90.0s) | **`p50 = 9.64s`** (`p95 = 13.57s`) | **`p50 = 3.51s`** (`p95 = 4.77s`) | **SLO: <= 30.0s interactive** (**MET**) |
+| **Flow 3 Projected Latency (3-Pass Unstructured)** | 87.92s (~90.0s) | **`p50 = 14.23s`** (`p95 = 20.14s`) | **`p50 = 5.04s`** (`p95 = 6.94s`) | **SLO: <= 30.0s** (**MET** on both tiers) |
 
 ## Omnichannel Control Centers & Live Verification Trace
 
