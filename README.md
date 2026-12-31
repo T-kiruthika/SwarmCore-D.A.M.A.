@@ -1,6 +1,6 @@
 # SwarmCore D.A.M.A.: Agent-Aware Middleware for Autonomous Structured Ledger Enhancement
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25785332.svg)](https://doi.org/10.5281/zenodo.25785332)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23769687.svg)](https://doi.org/10.5281/zenodo.23769687)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688.svg)](https://fastapi.tiangolo.com/)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
@@ -9,7 +9,7 @@
 *"AGENT-AWARE MIDDLEWARE FOR AUTONOMOUS STRUCTURED LEDGER ENHANCEMENT: A DOMAIN-AGNOSTIC APPROACH"*  
 **Authors:** Kiruthika T*, Mohana B, Jiji Dharshini G, Kathiravan V, and E. Priya  
 **Affiliation:** Department of Artificial Intelligence and Data Science, Tagore Engineering College (Affiliated to Anna University), Chennai, Tamil Nadu, India  
-**Zenodo Preprint (v2.0 Peer-Review-Revised Edition):** [https://zenodo.org/records/23769688](https://zenodo.org/records/25785332) (`DOI: 10.5281/zenodo.25785332`)
+**Zenodo Preprint (v2.0 Peer-Review-Revised Edition):** [https://zenodo.org/records/23769688](https://zenodo.org/records/23769687) (`DOI: 10.5281/zenodo.23769687`)
 
 ---
 
@@ -172,6 +172,6 @@ Populate `.env.example` with your Cloud API keys and Telegram Bot tokens, then s
       year      = {2026},
       month     = oct,
       publisher = {Zenodo},
-      doi       = {10.5281/zenodo.25785332},
-      url       = {https://doi.org/10.5281/zenodo.25785332}
+      doi       = {10.5281/zenodo.23769687},
+      url       = {https://doi.org/10.5281/zenodo.23769687}
     }
