@@ -1,6 +1,6 @@
 # SwarmCore D.A.M.A.: Agent-Aware Middleware for Autonomous Structured Ledger Enhancement
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23769688.svg)](https://doi.org/10.5281/zenodo.23769688)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25785332.svg)](https://doi.org/10.5281/zenodo.25785332)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688.svg)](https://fastapi.tiangolo.com/)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
@@ -172,6 +172,6 @@ Populate `.env.example` with your Cloud API keys and Telegram Bot tokens, then s
       year      = {2026},
       month     = oct,
       publisher = {Zenodo},
-      doi       = {10.5281/zenodo.23769688},
-      url       = {https://doi.org/10.5281/zenodo.23769688}
+      doi       = {10.5281/zenodo.25785332},
+      url       = {https://doi.org/10.5281/zenodo.25785332}
     }
