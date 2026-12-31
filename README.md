@@ -9,7 +9,7 @@
 *"AGENT-AWARE MIDDLEWARE FOR AUTONOMOUS STRUCTURED LEDGER ENHANCEMENT: A DOMAIN-AGNOSTIC APPROACH"*  
 **Authors:** Kiruthika T*, Mohana B, Jiji Dharshini G, Kathiravan V, and E. Priya  
 **Affiliation:** Department of Artificial Intelligence and Data Science, Tagore Engineering College (Affiliated to Anna University), Chennai, Tamil Nadu, India  
-**Zenodo Preprint (v2.0 Peer-Review-Revised Edition):** [https://zenodo.org/records/23769688](https://zenodo.org/records/23769687) (`DOI: 10.5281/zenodo.23769687`)
+**Zenodo Preprint (v2.0 Peer-Review-Revised Edition):** [https://zenodo.org/records/23769687](https://zenodo.org/records/23769687) (`DOI: 10.5281/zenodo.23769687`)
 
 ---
 
