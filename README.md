@@ -15,28 +15,32 @@
 
 ## Publication History & Project Timeline
 
-The foundational multi-agent architecture and proxy testbed of **SwarmCore D.A.M.A.** were originally engineered as the authors' Bachelor of Technology (B.Tech) Final Year Project at Tagore Engineering College (Anna University) in **May 2026** (awarded an `'O'` Outstanding grade) and initially submitted for journal peer review at Elsevier (*Engineering Applications of Artificial Intelligence*, Ref: `EAAI-26-15695`). 
+The foundational multi-agent architecture and structured-ledger testbed of **SwarmCore D.A.M.A.** were originally engineered as the authors' Bachelor of Technology (B.Tech) Final Year Project at Tagore Engineering College (Anna University) in **May 2026** (awarded an `'O'` Outstanding grade) and initially submitted for journal peer review at Elsevier (*Engineering Applications of Artificial Intelligence*, Ref: `EAAI-26-15695`). 
 
 Following constructive peer-review feedback regarding empirical fault-injection denominators, formal construct validity, and multi-agent architectural ablation, the framework was expanded into this **October 2026 v2.0 edition** and deposited on Zenodo (`DOI: 10.5281/zenodo.23769688`). Specifically, this v2.0 release incorporates:
 1. **Scaled 1,000-Row Multi-Departmental Enterprise Testbed:** 5 departmental 5-sheet `.xlsx` workbooks (`1,000` structured rows across 25 worksheets) alongside IT Server SLA (`125` rows) and Corporate Finance ledgers.
 2. **Programmatic Fault-Injection Taxonomy ($N = 400$):** Evaluates $n = 100$ trials per fault class (`ARITHMETIC_THRESHOLD`, `MALFORMED_JSON`, `SCHEMA_DRIFT`, and `SEMANTIC_WRONG_TARGET`) in `benchmark_suite.py`.
-3. **Four-Configuration Architectural Ablation Study (`C1`–`C4`):** Empirically proves why pairing a single-agent LLM with a deterministic validator alone (`Configuration C2`) caps fault-suite completion yield at `25.0%` (`40.0%` across the N = `500` executed mixed workload), whereas combining the Two-Stage Deterministic Validation Airlock with our 5-agent Shared Blackboard and `FixerAgent` traceback recovery (`Configuration C4`) achieves `100.0%` Data Integrity and `100.0%` Task Completion Yield.
+3. **Four-Configuration Architectural Ablation Study (`C1`–`C4`):** Empirically proves why pairing a single-agent LLM with a deterministic validator alone (`Configuration C2`) caps fault-suite completion yield at `25.0%` (`40.0%` across the $N = 500$ executed mixed workload), whereas combining the Two-Stage Deterministic Validation Airlock with our 5-agent Shared Blackboard and `FixerAgent` traceback recovery (`Configuration C4`) achieves `100.0%` Data Integrity and `100.0%` Task Completion Yield.
 4. **Zero-Hardcode Policy-RAG Engine:** Dynamically extracts numerical compliance thresholds, database patch literals (`"L"`, `"Maintenance"`), and verbatim HTML Telegram templates (`[TEMPLATE 1]`–`[TEMPLATE 5]`) at runtime from external PDF policy documents (`policies/`).
 
 > **Transparency & AI Declaration Notice:** This repository is maintained by the primary author and system architect (Kiruthika T). During the preparation of this work, the authors used Google Gemini to assist with code generation and manuscript drafting. After using this tool, the authors reviewed, verified, and edited all code and content and take full responsibility for the integrity of the publication. The conceptual architecture, experimental design, domain-agnostic logic, and intellectual novelty are the sole original contributions of the authors.
 
 ---
 
-## Architectural Overview & Construct Validity
+## Architectural Overview & Scope
 
-Enterprise compliance and operational tracking across educational institutions, IT service management, and financial administration still rely heavily on rigid, file-locked tabular registers (Microsoft Excel `.xlsx` multi-sheet workbooks) and local relational databases (`sqlite3`) that lack modern API orchestration. While broader industry modernization is motivated by historical legacy backbones—such as COBOL mainframes, MUMPS clinical globals, and SCADA telemetry historians—direct experimental testing on live mainframes is infeasible and unsafe. Consequently, this repository utilizes structured multi-sheet Excel workbooks and SQLite databases as high-validity operational proxies that preserve four core legacy invariants:
+Enterprise compliance and operational tracking across educational institutions, IT service management, and financial administration still rely heavily on rigid, file-locked tabular registers (Microsoft Excel `.xlsx` multi-sheet workbooks) and local relational databases (`sqlite3`) that lack modern API orchestration.
+
+This repository directly targets **structured tabular ledgers and local relational databases** across four operational invariants:
 1. **Schema & Rollup Rigidity:** Intermediate monthly time-series sheets (`1_August`–`4_November`) roll up deterministically into a master summary ledger (`Semester_Summary` / `Quarterly_Summary`).
 2. **Primary-Key Target Isolation:** Strict entity ID binding (`2026EDU0136`, `SRV1001`, `CORP8801`) across transactional SQLite queues and master Excel sheets.
-3. **Single-Writer OS File-Lock Contention:** Models Windows `PermissionError` locks, Excel `~$` lock files, 8-character hexadecimal atomic save buffers, and `.global_mission_lock` serialization.
+3. **Single-Writer OS File-Lock Contention:** Handles Windows `PermissionError` locks, Excel `~$` lock files, 8-character hexadecimal atomic save buffers, and `.global_mission_lock` serialization.
 4. **Statutory Policy Governance:** Externalized, multi-page unstructured PDF policy manuals (`COE-REG-2026-V10` and `LEAVE-MGMT-2026-V10`) parsed dynamically at runtime.
 
+*Motivation & Future Work:* While this architecture is motivated by broader modernization challenges in deep legacy environments (e.g., COBOL mainframes, MUMPS clinical systems, and SCADA historians), Excel/SQLite testbeds do **not** replicate mainframe transaction protocols, real-time hardware telemetry, or high-concurrency distributed locking. Direct integration with live legacy backbones is explicitly left as future work.
+
 ### Critical Deployment Note: Domain Isolation
-To maintain zero-hallucination data integrity, **each domain must be executed in strict isolation**. When running the sandbox, ensure that the active institutional policy documents in `policies/` match the loaded proxy data nodes in `data/` (e.g., running `EDU` compliance policies against `EDU` database and Excel nodes, or `IT` SLA policies against `IT` network ledgers).
+To maintain deterministic write-path integrity, **each domain must be executed in strict isolation**. When running the sandbox, ensure that the active institutional policy documents in `policies/` match the loaded ledger nodes in `data/` (e.g., running `EDU` compliance policies against `EDU` database and Excel nodes, or `IT` SLA policies against `IT` network ledgers).
 
 ### Core Architectural Novelties
 * **The 5-Agent Shared Blackboard (`core/blackboard_orchestrator.py`):** Distributes cognitive execution across ten discrete passes handled by specialized personas: *Concierge* (intent routing and queue recovery), *Data Engineer* (policy condensation and schema scouting), *Transactional Adjudicator* (temporal airlock and Policy-RAG evaluation), *Sandbox Actuator* (two-stage pre-commit verification), *Fixer* (traceback and schema/context repair), and *Compliance Auditor* (master-sheet auditing and 30-day anti-spam alerting).
@@ -83,10 +87,16 @@ To reproduce the exact tables and telemetry from the manuscript (`benchmark_outp
 | **Flow 3 Projected Latency (2-Pass Queue Bypass)** | 87.92s (~90.0s) | **`p50 = 9.64s`** (`p95 = 13.57s`) | **`p50 = 3.51s`** (`p95 = 4.77s`) | **SLO: <= 30.0s interactive** (**MET**) |
 | **Flow 3 Projected Latency (3-Pass Unstructured)** | 87.92s (~90.0s) | **`p50 = 14.23s`** (`p95 = 20.14s`) | **`p50 = 5.04s`** (`p95 = 6.94s`) | **SLO: <= 30.0s** (**MET** on both tiers) |
 
+### Scope & Limitations
+* **Validator Boundaries:** The reported `100.0%` fault-suite integrity and repair yield apply strictly to the four evaluated write-path fault classes (`ARITHMETIC_THRESHOLD`, `MALFORMED_JSON`, `SCHEMA_DRIFT`, and `SEMANTIC_WRONG_TARGET`). Ambiguous natural-language policy interpretations or nuanced edge cases outside these deterministic rules are not guaranteed to be caught automatically and are therefore routed to **Human-in-the-Loop (HITL)** Telegram review.
+* **Concurrency & Throughput:** Because file-locked `.xlsx` ledgers require serialized writes via `.global_mission_lock` (saturating at $C \ge 6$ concurrent arrivals), this architecture is suited for departmental and mid-scale administrative workflows rather than high-concurrency enterprise transaction loads. Scaling to concurrent database engines and live legacy protocols remains future work.
+
+---
+
 ## Omnichannel Control Centers & Live Verification Trace
 
 ### 1. Centralized Administrative Hub & Explainable AI (XAI) Cognitive Stream
-Tracks active departmental proxy ledgers (`AI_DS`, `Civil`, `Computer_Science`, `ECE`, `Mechanical`), the Human-in-the-Loop (HITL) intervention queue (`2026EDU0136`, `30-OCT`, `AWAITING OVERRIDE`), and the real-time `ORCHESTRATOR_EMISSION` stream detailing cached `shrunk_policy` rules and violation telemetry.
+Tracks active departmental structured ledgers (`AI_DS`, `Civil`, `Computer_Science`, `ECE`, `Mechanical`), the Human-in-the-Loop (HITL) intervention queue (`2026EDU0136`, `30-OCT`, `AWAITING OVERRIDE`), and the real-time `ORCHESTRATOR_EMISSION` stream detailing cached `shrunk_policy` rules and violation telemetry.
 
 ![SwarmCore Admin Research Terminal](<images/SwarmCore Admin Research Terminal.png>)
 
@@ -135,7 +145,7 @@ Confirms the surgical `'L'` micro-patch injected into cell `AH2` (`30-Oct` for `
 
 Populate `.env.example` with your Cloud API keys and Telegram Bot tokens, then save it as `.env`.
 
-**2. Generate Proxy Ledgers**
+**2. Generate Structured Ledgers**
 
     python edu_enterprise_seeder.py
     python it_enterprise_seeder.py
